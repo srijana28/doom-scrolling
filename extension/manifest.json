@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "CalmScroll - Digital Wellbeing Assistant",
+  "version": "0.1.0",
+  "description": "Detects doomscrolling patterns and offers gentle, personalized nudges.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "CalmScroll",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
+
+
